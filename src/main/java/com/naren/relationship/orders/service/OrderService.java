@@ -21,6 +21,13 @@ public class OrderService {
         return orderRepository.save(order); // CascadeType.ALL will persist the orderItems as well
     }
 
+    public Order updateOrder(Order order) {
+        if (order.getId() == null || !orderRepository.existsById(order.getId())) {
+            throw new RuntimeException("Order not found or id missing for update");
+        }
+        return orderRepository.save(order);
+    }
+
     // Get all orders
     public List<Order> getAllOrders() {
         return orderRepository.findAll();

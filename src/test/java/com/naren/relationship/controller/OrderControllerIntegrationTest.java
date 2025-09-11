@@ -1,5 +1,6 @@
 package com.naren.relationship.controller;
 
+import com.naren.relationship.SpringbootDataJpaRelationshipApplication;
 import com.naren.relationship.orders.entity.Order;
 import com.naren.relationship.orders.entity.OrderItem;
 import com.naren.relationship.orders.repo.OrderItemRepository;
@@ -23,7 +24,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-@SpringBootTest
+@SpringBootTest(classes = SpringbootDataJpaRelationshipApplication.class, properties = "grpc.server.port=-1")
 @AutoConfigureMockMvc
 @ActiveProfiles("tc")
 public class OrderControllerIntegrationTest {
