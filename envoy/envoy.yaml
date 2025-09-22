@@ -29,9 +29,13 @@ static_resources:
                             timeout: 0s
                             max_grpc_timeout: 0s
                 http_filters:
+                  - name: envoy.filters.http.web
+                    typed_config: { }
+                  - name: envoy.filters.http.cors
+                    typed_config: { }
                   - name: envoy.filters.http.router
-                    typed_config:
-                      "@type": type.googleapis.com/envoy.extensions.filters.http.router.v3.Router
+                    typed_config: { }
+
   clusters:
     - name: order_service
       connect_timeout: 5s
@@ -46,4 +50,4 @@ static_resources:
                   address:
                     socket_address:
                       address: order-service   # must match service name in docker-compose
-                      port_value: 9090
+                      port_value: 9090  # <--- gRPC server port
